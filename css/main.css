@@ -407,4 +407,180 @@ li {
   }
 }
 
-.formation p:first-child
+.formation p:first-child {
+  padding-right: 1em;
+}
+
+p strong {
+  color: black;
+}
+
+/* ===== Animations d'apparition ===== */
+#one {
+  animation-duration: 0.35s;
+  animation-delay: 0.35s;
+  animation-name: appear;
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(0.1, 0.7, 1, 0.1);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+
+  75% {
+    opacity: 0.8;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+#two {
+  animation-duration: 0.35s;
+  animation-delay: 0.7s;
+  animation-name: appear-2;
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(0.1, 0.7, 1, 0.1);
+}
+
+@keyframes appear-2 {
+  from {
+    opacity: 0;
+  }
+
+  75% {
+    opacity: 0.8;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+#three {
+  animation-duration: 0.35s;
+  animation-delay: 1.05s;
+  animation-name: appear-3;
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(0.1, 0.7, 1, 0.1);
+}
+
+@keyframes appear-3 {
+  from {
+    opacity: 0;
+  }
+
+  75% {
+    opacity: 0.8;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ===== Pied de page : 3 blocs équilibrés ===== */
+footer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  justify-items: center;
+  gap: 1em;
+  width: 32%;
+  min-width: 480px;
+  margin: 1em auto 0;
+  padding: 0.8em 1em;
+  background-color: #ffaf49;
+  border-radius: 15px;
+}
+
+footer p.cv,
+footer p.linkedin,
+footer p.github {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+/* Liens : contenu centré, zone cliquable confortable */
+footer a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25em;
+  min-height: 48px;
+  padding: 0.3em;
+  color: black;
+  text-decoration: none;
+}
+
+/* Télécharger : icône au-dessus, texte centré dessous */
+footer p.cv a {
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+}
+
+footer p.cv .libelle {
+  text-decoration: underline;
+}
+
+footer p.cv a:hover .libelle,
+footer p.cv a:focus .libelle {
+  text-decoration: none;
+}
+
+footer p.cv .material-symbols-outlined {
+  font-size: 28px;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+/* Logos : même hauteur, sans décalage */
+footer img {
+  display: block;
+  height: 40px;
+  width: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  opacity: 0.7;
+  transition: opacity 0.5s ease-in-out;
+}
+
+footer a:hover img,
+footer a:focus img {
+  opacity: 1;
+}
+
+footer a:focus-visible {
+  outline: 2px solid black;
+  outline-offset: 2px;
+  border-radius: 5px;
+}
+
+/* Pied de page : responsive */
+@media screen and (max-width: 980px) {
+  footer {
+    width: 95%;
+    min-width: 0;
+    padding: 0.6em 0.5em;
+    gap: 0.5em;
+  }
+
+  footer p.cv a {
+    font-size: 0.85rem;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  footer {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* FIN DE main.css */
