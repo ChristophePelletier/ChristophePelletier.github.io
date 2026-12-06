@@ -196,7 +196,15 @@ p.cv .material-symbols-outlined {
 @media screen and (max-width: 980px) {
   p.linkedin {
     text-align: center;
-    width: 15%;
+    width: 33%;
+    margin-right: 0;
+  }
+}
+
+@media screen and (max-width: 980px) {
+  p.cv {
+    text-align: center;
+    width: 33%;
     margin-right: 0;
   }
 }
@@ -209,7 +217,7 @@ p.github {
 @media screen and (max-width: 980px) {
   p.github {
     text-align: center;
-    width: 100%;
+    width: 33%;
     margin-right: 0;
   }
 }
