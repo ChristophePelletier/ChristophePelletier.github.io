@@ -514,12 +514,7 @@ footer {
   }
 }
 
-@media screen and (max-width: 980px) {
-  p.linkedin {
-    text-align: left;
-    padding-70%;
-  }
-}
+
 
 p.linkedin img,
 p.github img {
