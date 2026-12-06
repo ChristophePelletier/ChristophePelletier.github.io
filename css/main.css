@@ -7,9 +7,6 @@
 body {
   max-width: 1280px;
   margin-left: auto;
-
-
-
   margin-right: auto;
   padding: 0;
   font-family: "Roboto", sans-serif;
@@ -149,82 +146,9 @@ p.contact {
 @media screen and (max-width: 980px) {
   p.contact {
     text-align: center;
-    width:70%;
+    width: 70%;
     margin-right: 0;
   }
-}
-
-p.linkedin {
-  text-align: left;
-  width: 15%;
-}
-
-footer {
-  width: auto;
-  min-width: 32%;
-  max-width: 95%;
-  padding: 0 1.5em;
-  gap: 1.5em;
-}
-
-p.cv {
-  width: auto;
-  margin: 0;
-  padding: 0;
-}
-
-p.cv a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3em;
-  color: black;
-  font-weight: 500;
-  text-decoration: underline;
-}
-
-p.cv a:hover,
-p.cv a:focus {
-  text-decoration: none;
-  outline: 2px solid black;
-  outline-offset: 3px;
-}
-
-p.cv .material-symbols-outlined {
-  font-size: 22px;
-}
-
-@media screen and (max-width: 980px) {
-  p.linkedin {
-    text-align: center;
-    width: 33%;
-    margin-right: 0;
-  }
-}
-
-@media screen and (max-width: 980px) {
-  p.cv {
-    text-align: center;
-    width: 33%;
-    margin-right: 0;
-  }
-}
-
-p.github {
-  text-align: right;
-  width: 15%;
-}
-
-@media screen and (max-width: 980px) {
-  p.github {
-    text-align: center;
-    width: 33%;
-    margin-right: 0;
-  }
-}
-
-p.github img,
-p.linkedin img {
-  max-height: 40px;
 }
 
 nav {
@@ -483,123 +407,4 @@ li {
   }
 }
 
-.formation p:first-child {
-  padding-right: 1em;
-}
-
-footer {
-  margin-top: 1em;
-  width: 32%;
-  background-color: #ffaf49;
-  display: flex;
-  margin-left: auto;
-  margin-right: auto;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  border-radius: 15px;
-}
-
-@media screen and (max-width: 980px) {
-  footer {
-    width: 95%;
-  }
-}
-
-@media screen and (max-width: 980px) {
-  p.linkedin {
-    text-align: right;
-    padding-right: 1em;
-    width: 30%;
-  }
-}
-
-@media screen and (max-width: 980px) {
-  p.github {
-    text-align: left;
-    padding-left: 1em;
-    width:30%;
-  }
-}
-
-
-
-p.linkedin img,
-p.github img {
-  margin-top: 1em;
-  max-width: 40px;
-  opacity: 0.7;
-  transition: all, 0.5s ease-in-out;
-}
-
-#one {
-  animation-duration: 0.35s;
-  animation-delay: 0.35s;
-  animation-name: appear;
-  animation-fill-mode: both;
-  animation-timing-function: cubic-bezier(0.1, 0.7, 1, 0.1);
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-  }
-
-  75% {
-    opacity: 0.8;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-#two {
-  animation-duration: 0.35s;
-  animation-delay: 0.7s;
-  animation-name: appear-2;
-  animation-fill-mode: both;
-  animation-timing-function: cubic-bezier(0.1, 0.7, 1, 0.1);
-}
-
-@keyframes appear-2 {
-  from {
-    opacity: 0;
-  }
-
-  75% {
-    opacity: 0.8;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-#three {
-  animation-duration: 0.35s;
-  animation-delay: 1.05s;
-  animation-name: appear-3;
-  animation-fill-mode: both;
-  animation-timing-function: cubic-bezier(0.1, 0.7, 1, 0.1);
-}
-
-@keyframes appear-3 {
-  from {
-    opacity: 0;
-  }
-
-  75% {
-    opacity: 0.8;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-p strong {
-  color: black;
-}
-
-/*# sourceMappingURL=main.css.map */
+.formation p:first-child
