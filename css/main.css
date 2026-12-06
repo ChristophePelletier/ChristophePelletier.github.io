@@ -159,6 +159,10 @@ p.linkedin {
   width: 15%;
 }
 
+p.cv
+{color:black;
+}
+
 @media screen and (max-width: 980px) {
   p.linkedin {
     text-align: center;
