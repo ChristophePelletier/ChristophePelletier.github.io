@@ -1,19 +1,31 @@
 @page {
   size: A4;
-  margin: 12mm;
+  margin: 9mm 11mm;
 }
 
 @media print {
+  :root {
+    --fs: 8.5pt; /* taille de base : réduire à 8pt si ça déborde */
+    --accent: #ff8d00;
+  }
+
   * {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
 
-  body {
-    max-width: none;
+  html, body {
+    margin: 0;
+    padding: 0;
     width: 100%;
-    font-size: 10pt;
-    line-height: 1.35;
+    max-width: none;
+    font-size: var(--fs);
+    line-height: 1.25;
+  }
+
+  p {
+    margin: 0;
+    padding: 0;
   }
 
   /* Éléments inutiles sur papier */
@@ -21,70 +33,171 @@
   footer,
   .material-symbols-outlined,
   .accordion-icon,
-  header img.ecran {
+  header img.ecran,
+  #bandeau div:first-child,
+  #bandeau div:nth-child(3) {
     display: none !important;
   }
 
-  /* Bandeau : titre seul */
-  #bandeau div:first-child,
-  #bandeau div:nth-child(3) {
-    display: none;
+  /* En-tête */
+  #bandeau {
+    display: block;
+    margin-bottom: 3mm;
   }
   #bandeau div:nth-child(2) {
     width: 100%;
   }
+  h1 {
+    margin: 0;
+    font-size: 20pt;
+    line-height: 1.15;
+    text-align: center;
+  }
+  .specialite {
+    display: block;
+    font-size: 10.5pt !important;
+    font-weight: normal;
+    color: #444;
+  }
 
-  /* Accordéon : tout déplié, compact */
+  /* Une seule colonne, sans cadre */
+  article {
+    display: block !important;
+  }
+  article > section,
+  article > section#one,
+  article > section#two,
+  article > section#three {
+    width: 100% !important;
+    margin: 0 0 2.5mm 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    animation: none !important;
+    opacity: 1 !important;
+    background: none !important;
+  }
+
+  h2 {
+    display: block;
+    margin: 0 0 1.5mm 0;
+    padding: 0 0 0.5mm 0;
+    font-size: 11.5pt;
+    border-bottom: 0.6pt solid var(--accent);
+  }
+  h3 {
+    margin: 0;
+    padding: 0;
+    font-size: var(--fs);
+  }
+  section#one h3 {
+    margin: 1.2mm 0 0.6mm 0;
+    font-size: 9pt;
+    color: #444;
+  }
+
+  /* Compétences : étiquettes sur une ligne */
+  section#one .competence {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    width: auto !important;
+    margin: 0 1.5mm 1mm 0 !important;
+    padding: 0 2mm;
+    gap: 1.5mm;
+    border: 0.5pt solid var(--accent);
+    border-radius: 2mm;
+  }
+  section#one .competence p,
+  section#one .competence > p:first-child {
+    width: auto !important;
+    padding: 0 !important;
+  }
+
+  /* Expériences : tout déplié, date à gauche, intitulé à droite */
+  .accordion {
+    width: 100%;
+  }
+  .accordion > * + * {
+    border-top: 0 !important;
+  }
+  .accordion h3 {
+    margin: 1.5mm 0 0 0;
+    background: none !important;
+    break-after: avoid;
+  }
+  .accordion-trigger {
+    display: flex !important;
+    width: 100%;
+    margin: 0;
+    padding: 0 !important;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    background: none !important;
+    border: 0;
+    outline: none;
+  }
+  .calendrier {
+    flex: 0 0 27mm;
+    font-size: 0.95em;
+    font-weight: normal;
+    font-style: italic;
+  }
+  .accordion-title {
+    flex: 1;
+    display: block;
+    padding: 0 !important;
+    border: 0 !important;
+    font-weight: bold;
+  }
   .accordion-panel,
   .accordion-panel[hidden] {
     display: block !important;
     height: auto !important;
     visibility: visible !important;
-    padding: 0.2em 0 0.6em 0.5em;
-  }
-  .accordion-trigger {
-    background: none !important;
-    padding: 0.5em 0 0 0;
-    font: inherit;
-  }
-  .accordion-title {
-    padding: 0;
-    border: 0;
-    font-weight: bold;
-  }
-  .accordion > * + * {
-    border-top: 0;
-  }
-  .accordion h3 {
-    background: none !important;
-  }
-
-  /* Animations d'apparition désactivées */
-  #one, #two, #three {
-    animation: none !important;
-    opacity: 1 !important;
-  }
-
-  /* Mise en page : compétences | expériences, formations dessous */
-  article {
-    display: grid;
-    grid-template-columns: 1fr 1.6fr;
-    gap: 8mm;
-  }
-  article > section {
-    width: auto;
     margin: 0;
-    box-shadow: none;
+    padding: 0 0 0 27mm !important;
+    break-inside: avoid;
   }
-  section#three {
-    grid-column: 1 / -1;
+  .accordion-panel > div {
+    display: block !important;
+  }
+  p.fonction {
+    margin: 0;
+    padding: 0;
+    font-style: italic;
+  }
+  ul {
+    margin: 0;
+    padding: 0 0 0 4mm;
+  }
+  li {
+    margin: 0;
+    padding: 0;
   }
 
-  h2, h3 { break-after: avoid; }
-  .formation,
-  .accordion h3,
-  .accordion-panel { break-inside: avoid; }
+  /* Formations : date à gauche, diplôme à droite */
+  .formation {
+    display: flex !important;
+    flex-direction: row !important;
+    width: 100% !important;
+    margin: 0 0 1.2mm 0 !important;
+    padding: 0 !important;
+    break-inside: avoid;
+  }
+  .formation p:first-child,
+  article section#three p.date {
+    flex: 0 0 27mm;
+    width: 27mm;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-style: italic;
+  }
 
   /* Liens : texte seul */
-  a { color: inherit; text-decoration: none; }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 }
