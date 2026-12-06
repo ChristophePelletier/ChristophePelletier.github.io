@@ -1,1 +1,80 @@
 
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    max-width: none;
+    width: 100%;
+    font-size: 10pt;
+    line-height: 1.35;
+  }
+
+  /* Éléments inutiles sur papier */
+  nav,
+  footer,
+  .material-symbols-outlined,
+  .accordion-icon,
+  header img.ecran {
+    display: none !important;
+  }
+
+  /* Bandeau : titre seul, centré */
+  #bandeau div:first-child,
+  #bandeau div:nth-child(3) {
+    display: none;
+  }
+  #bandeau div:nth-child(2) {
+    width: 100%;
+  }
+
+  /* Tout le contenu visible : accordéon déplié */
+  .accordion-panel,
+  .accordion-panel[hidden] {
+    display: block !important;
+    height: auto !important;
+    visibility: visible !important;
+  }
+  .accordion-trigger {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    text-align: left;
+  }
+
+  /* Animations d'apparition désactivées */
+  #one, #two, #three {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+
+  /* Mise en page : 2 colonnes (compétences | expériences), formations dessous */
+  article {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 8mm;
+  }
+  article > section {
+    width: auto;
+    margin: 0;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+  section#three {
+    grid-column: 1 / -1;
+  }
+
+  h2, h3 { break-after: avoid; }
+  .formation, .accordion-panel, h3 + div { break-inside: avoid; }
+
+  /* Liens : texte seul */
+  a { color: inherit; text-decoration: none; }
+}
