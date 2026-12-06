@@ -42,4 +42,16 @@ jobs:
           await page.emulateMedia({ media: 'print' });
           await page.pdf({
             path: 'christophe-pelletier-cv.pdf',
-            format:
+            format: 'A4',
+            printBackground: true,
+            preferCSSPageSize: true,
+          });
+          await browser.close();
+          EOF
+          node pdf.mjs
+
+      - name: Enregistrer le PDF dans le dépôt
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "chore: mise à jour du PDF"
+          file_pattern: christophe-pelletier-cv.pdf
