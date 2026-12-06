@@ -1,9 +1,15 @@
-
 name: Générer le PDF
+
 on:
+  workflow_dispatch:
   push:
     branches: [main]
-    paths: ["index.html", "css/**", "images/**", "js/**"]
+    paths:
+      - "index.html"
+      - "css/**"
+      - "images/**"
+      - "js/**"
+      - ".github/workflows/pdf.yml"
 
 permissions:
   contents: write
@@ -12,12 +18,20 @@ jobs:
   pdf:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Node
+        uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm i playwright && npx playwright install --with-deps chromium
-      - name: Export PDF
+
+      - name: Installer Playwright et Chromium
+        run: |
+          npm i playwright
+          npx playwright install --with-deps chromium
+
+      - name: Générer le PDF
         run: |
           cat > pdf.mjs <<'EOF'
           import { chromium } from 'playwright';
@@ -28,14 +42,4 @@ jobs:
           await page.emulateMedia({ media: 'print' });
           await page.pdf({
             path: 'christophe-pelletier-cv.pdf',
-            format: 'A4',
-            printBackground: true,
-            preferCSSPageSize: true,
-          });
-          await browser.close();
-          EOF
-          node pdf.mjs
-      - uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: "chore: mise à jour du PDF"
-          file_pattern: christophe-pelletier-cv.pdf
+            format:
