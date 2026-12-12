@@ -14,9 +14,14 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: cv-pdf-release
+  cancel-in-progress: true
+
 jobs:
   pdf:
     runs-on: ubuntu-latest
+
     steps:
       - name: Récupérer le dépôt
         uses: actions/checkout@v4
@@ -36,22 +41,35 @@ jobs:
           cat > pdf.mjs <<'EOF'
           import { chromium } from 'playwright';
           import { pathToFileURL } from 'url';
+
           const browser = await chromium.launch();
           const page = await browser.newPage();
-          await page.goto(pathToFileURL('index.html').href, { waitUntil: 'networkidle' });
+
+          await page.goto(pathToFileURL('index.html').href, {
+            waitUntil: 'networkidle'
+          });
+
           await page.emulateMedia({ media: 'print' });
+
           await page.pdf({
             path: 'christophe-pelletier-cv.pdf',
             format: 'A4',
             printBackground: true,
             preferCSSPageSize: true,
           });
+
           await browser.close();
           EOF
+
           node pdf.mjs
 
-      - name: Enregistrer le PDF dans le dépôt
-        uses: stefanzweifel/git-auto-commit-action@v5
+      - name: Publier le PDF dans la Release
+        uses: softprops/action-gh-release@v2
         with:
-          commit_message: "chore: mise à jour du PDF"
-          file_pattern: christophe-pelletier-cv.pdf
+          tag_name: cv-pdf-latest
+          name: CV PDF
+          body: Version actualisée du CV.
+          files: christophe-pelletier-cv.pdf
+          overwrite_files: true
+          make_latest: false
+          fail_on_unmatched_files: true
