@@ -897,4 +897,8 @@ footer a:focus-visible {
     text-decoration: none;
   }
 }
+
+.pdf-meta {
+  display: none;
+}
 /* FIN DE main.css */

@@ -1,75 +1,40 @@
-name: Générer le PDF
+- name: Générer le PDF
+  run: |
+    cat > pdf.mjs <<'EOF'
+    import { chromium } from 'playwright';
+    import { pathToFileURL } from 'url';
 
-on:
-  workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "index.html"
-      - "css/**"
-      - "images/**"
-      - "js/**"
-      - ".github/workflows/pdf.yml"
+    const browser = await chromium.launch();
+    const page = await browser.newPage();
 
-permissions:
-  contents: write
+    await page.goto(pathToFileURL('index.html').href, {
+      waitUntil: 'networkidle'
+    });
 
-concurrency:
-  group: cv-pdf-release
-  cancel-in-progress: true
+    const generatedDate = new Intl.DateTimeFormat('fr-FR', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'Europe/Paris'
+    }).format(new Date());
 
-jobs:
-  pdf:
-    runs-on: ubuntu-latest
+    await page.locator('#pdf-generation-date').evaluate(
+      (element, date) => {
+        element.textContent = date;
+      },
+      generatedDate
+    );
 
-    steps:
-      - name: Récupérer le dépôt
-        uses: actions/checkout@v4
+    await page.emulateMedia({ media: 'print' });
 
-      - name: Installer Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
+    await page.pdf({
+      path: 'christophe-pelletier-cv.pdf',
+      format: 'A4',
+      printBackground: true,
+      preferCSSPageSize: true,
+    });
 
-      - name: Installer Playwright et Chromium
-        run: |
-          npm i playwright
-          npx playwright install --with-deps chromium
+    await browser.close();
+    EOF
 
-      - name: Générer le PDF
-        run: |
-          cat > pdf.mjs <<'EOF'
-          import { chromium } from 'playwright';
-          import { pathToFileURL } from 'url';
-
-          const browser = await chromium.launch();
-          const page = await browser.newPage();
-
-          await page.goto(pathToFileURL('index.html').href, {
-            waitUntil: 'networkidle'
-          });
-
-          await page.emulateMedia({ media: 'print' });
-
-          await page.pdf({
-            path: 'christophe-pelletier-cv.pdf',
-            format: 'A4',
-            printBackground: true,
-            preferCSSPageSize: true,
-          });
-
-          await browser.close();
-          EOF
-
-          node pdf.mjs
-
-      - name: Publier le PDF dans la Release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: cv-pdf-latest
-          name: CV PDF
-          body: Version actualisée du CV.
-          files: christophe-pelletier-cv.pdf
-          overwrite_files: true
-          make_latest: false
-          fail_on_unmatched_files: true
+    node pdf.mjs
