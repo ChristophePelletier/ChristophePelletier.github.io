@@ -20,6 +20,7 @@ body {
 }
 
 h1 {
+  margin: 0;
   text-align: center;
 }
 
@@ -60,12 +61,54 @@ header p {
   text-align: center;
 }
 
+/* ===== Bandeau haut de page : texte puis image regroupés au centre ===== */
 #bandeau {
+  position: static;
   display: flex;
   flex-direction: row;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  gap: 2rem;
   width: 100%;
+  padding: 0.75rem 0;
+}
+
+#bandeau > div:nth-child(2) {
+  order: 1;
+  flex: 0 1 auto;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  width: auto;
+}
+
+#bandeau > div:first-child {
+  order: 2;
+  position: static;
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  width: auto;
+}
+
+#bandeau h1 {
+  margin: 0;
+  text-align: left;
+}
+
+#bandeau p {
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+header div img.ecran {
+  display: block;
+  width: 140px;
+  max-width: 100%;
+  height: auto;
+  margin: 0;
 }
 
 @media screen and (max-width: 980px) {
@@ -73,46 +116,20 @@ header p {
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    gap: 0.5rem;
+    text-align: center;
   }
-}
 
-#bandeau div:first-child {
-  width: 33%;
-}
-
-@media screen and (max-width: 980px) {
-  #bandeau div:first-child {
-    display: none;
+  #bandeau > div:nth-child(2) {
+    justify-content: center;
     width: 100%;
   }
-}
 
-#bandeau div:nth-child(2) {
-  width: 33%;
-}
-
-@media screen and (max-width: 980px) {
-  #bandeau div:nth-child(2) {
-    width: 100%;
+  #bandeau h1 {
+    text-align: center;
   }
-}
 
-#bandeau div:nth-child(3) {
-  width: 33%;
-}
-
-@media screen and (max-width: 980px) {
-  #bandeau div:nth-child(3) {
-    display: none;
-    width: 100%;
-  }
-}
-
-header div img.ecran {
-  width: 60%;
-}
-
-@media screen and (max-width: 980px) {
+  #bandeau > div:first-child,
   header div img.ecran {
     display: none;
   }
@@ -151,6 +168,7 @@ p.contact {
   }
 }
 
+/* ===== Navigation ===== */
 nav {
   display: none;
 }
@@ -162,9 +180,13 @@ nav {
   }
 }
 
+nav ul {
+  display: flex;
+  flex-direction: row;
+}
+
 @media screen and (max-width: 980px) {
   nav ul {
-    display: contents;
     flex-direction: row;
     margin: 0;
     padding: 0;
@@ -174,8 +196,18 @@ nav {
   }
 }
 
+@media screen and (max-width: 630px) {
+  nav ul {
+    flex-direction: column !important;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 0.5em;
+    width: 100%;
+  }
+}
+
 nav ul li {
-  background-color: #ff8d00;
+  background-color: #ff9e22;
   color: black;
   text-decoration: none;
   width: 150px;
@@ -185,14 +217,18 @@ nav ul li {
   border-radius: 5px;
   box-shadow: 1px 1px #ee6002;
   transition: all 0.5s;
-  background-color: #ff9e22;
 }
 
 nav ul li:hover {
   border-radius: 5px;
-  box-shadow: 1px 1px #ee6002;
   background-color: #ee6002;
   box-shadow: 1px 1px #fa8100;
+}
+
+@media screen and (max-width: 630px) {
+  nav ul li {
+    margin-bottom: 0.5em;
+  }
 }
 
 nav a {
@@ -224,27 +260,7 @@ header ul li {
   list-style-type: none;
 }
 
-nav ul {
-  display: flex;
-  flex-direction: row;
-}
-
-@media screen and (max-width: 630px) {
-  nav ul {
-    flex-direction: column !important;
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 0.5em;
-    width: 100%;
-  }
-}
-
-@media screen and (max-width: 630px) {
-  nav ul li {
-    margin-bottom: 0.5em;
-  }
-}
-
+/* ===== Colonnes principales ===== */
 article {
   display: flex;
   flex-direction: row;
@@ -262,7 +278,7 @@ article {
   }
 }
 
-article>section {
+article > section {
   background-color: white;
   margin-top: 1em;
   border: 1px solid #ff8d00;
@@ -297,44 +313,50 @@ section#one {
   }
 }
 
-section>div {
+section > div {
   display: flex;
   flex-direction: column;
   flex-wrap: wrap;
   width: 100%;
 }
 
-h3.web {
-  margin-top: 0;
+/* ===== Section #one : Compétences ===== */
+#one h3,
+#one h3.web {
+  margin-top: 1.5em;
+  margin-bottom: 0.5rem;
 }
 
-.competence {
-  display: flex;
-  flex-direction: row;
-  justify-content: flex-start;
-  flex-wrap: nowrap;
-  margin-top: 0.2em;
+#one ul.competence {
+  display: block;
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
-.competence p {
-  text-align: left;
+#one ul.competence li {
+  display: block;
+  position: relative;
+  padding-left: 1.1em;
+  margin-bottom: 0.3em;
+  line-height: 1.35;
 }
 
-.competence>p {
-  margin-top: 0;
-  padding-top: 0;
+#one ul.competence li:last-child {
   margin-bottom: 0;
-  padding-bottom: 0;
 }
 
-.competence>p:first-child {
-  width: 60%;
-  margin-top: 0;
-  padding-top: 0;
-  margin-bottom: 0;
-  padding-bottom: 0;
+#one ul.competence li::before {
+  content: "•";
+  color: #ff8d00;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: auto;
+  margin-left: 0;
 }
 
+/* ===== Section #two : Expériences & Accordéon ===== */
 article section#two p.debut {
   margin-top: 0 !important;
 }
@@ -343,6 +365,69 @@ article section#two p.debut {
   font-size: 0.8em;
 }
 
+#two .accordion-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+#two .accordion-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-right: 0.5rem;
+  overflow-wrap: break-word;
+}
+
+#two .accordion-icon {
+  flex-shrink: 0;
+}
+
+#two .accordion-panel,
+#two .accordion-panel > div,
+#two .accordion-panel li {
+  margin-left: 0;
+  padding-left: 0;
+}
+
+#two .accordion-panel > div {
+  padding-top: 0.6rem;
+  padding-bottom: 0.8rem;
+}
+
+#two .accordion-panel p.fonction {
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  padding-bottom: 0;
+}
+
+#two .accordion-panel ul {
+  list-style: none;
+  margin: 0.4rem 0 0 0;
+  padding-left: 1.2rem;
+}
+
+#two .accordion-panel li {
+  position: relative;
+  padding-left: 1rem;
+  margin-bottom: 0.35rem;
+  line-height: 1.4;
+}
+
+#two .accordion-panel li::before {
+  content: "•";
+  color: #ff8d00;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: auto;
+  margin-left: 0;
+}
+
+/* ===== Section #three : Formations ===== */
 article section p.date {
   margin-top: 0.75em !important;
   margin-bottom: 0;
@@ -376,7 +461,11 @@ h3 {
 }
 
 .material-symbols-outlined {
-  font-variation-settings: "FILL" 0, "wght" 100, "GRAD" 10, "opsz" 100;
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 100,
+    "GRAD" 10,
+    "opsz" 100;
 }
 
 span.size-18 {
@@ -506,7 +595,6 @@ footer p.github {
   text-align: center;
 }
 
-/* Liens : contenu centré, zone cliquable confortable */
 footer a {
   display: flex;
   flex-direction: column;
@@ -519,7 +607,6 @@ footer a {
   text-decoration: none;
 }
 
-/* Télécharger : icône au-dessus, texte centré dessous */
 footer p.cv a {
   font-weight: 500;
   line-height: 1.25;
@@ -537,10 +624,13 @@ footer p.cv a:focus .libelle {
 
 footer p.cv .material-symbols-outlined {
   font-size: 28px;
-  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 400,
+    "GRAD" 0,
+    "opsz" 24;
 }
 
-/* Logos : même hauteur, sans décalage */
 footer img {
   display: block;
   height: 40px;
@@ -563,7 +653,6 @@ footer a:focus-visible {
   border-radius: 5px;
 }
 
-/* Pied de page : responsive */
 @media screen and (max-width: 980px) {
   footer {
     width: 95%;
@@ -583,4 +672,229 @@ footer a:focus-visible {
   }
 }
 
+/* ===== Impression (A4) ===== */
+@page {
+  size: A4;
+  margin: 9mm 11mm;
+}
+
+@media print {
+  :root {
+    --fs: 8.5pt;
+    --accent: #ff8d00;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: none;
+    font-size: var(--fs);
+    line-height: 1.25;
+  }
+
+  p {
+    margin: 0;
+    padding: 0;
+  }
+
+  nav,
+  footer,
+  .material-symbols-outlined,
+  .accordion-icon,
+  header img.ecran,
+  #bandeau div:first-child {
+    display: none !important;
+  }
+
+  #bandeau {
+    position: static;
+    display: block;
+    margin-bottom: 3mm;
+  }
+
+  #bandeau > div {
+    display: block;
+    width: 100%;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 20pt;
+    line-height: 1.15;
+    text-align: center;
+  }
+
+  .specialite {
+    display: block;
+    font-size: 10.5pt !important;
+    font-weight: normal;
+    color: #444;
+  }
+
+  article {
+    display: block !important;
+  }
+
+  article > section,
+  article > section#one,
+  article > section#two,
+  article > section#three {
+    width: 100% !important;
+    margin: 0 0 2.5mm 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    animation: none !important;
+    opacity: 1 !important;
+    background: none !important;
+  }
+
+  h2 {
+    display: block;
+    margin: 0 0 1.5mm 0;
+    padding: 0 0 0.5mm 0;
+    font-size: 11.5pt;
+    border-bottom: 0.6pt solid var(--accent);
+  }
+
+  h3 {
+    margin: 0;
+    padding: 0;
+    font-size: var(--fs);
+  }
+
+  section#one h3 {
+    margin: 1.2mm 0 0.6mm 0;
+    font-size: 9pt;
+    color: #444;
+  }
+
+  section#one ul.competence {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 1mm 1.5mm;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+  }
+
+  section#one ul.competence li {
+    position: static;
+    display: inline-flex !important;
+    align-items: center;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0.5mm 2mm !important;
+    border: 0.5pt solid var(--accent);
+    border-radius: 2mm;
+  }
+
+  section#one ul.competence li::before {
+    display: none !important;
+    content: none !important;
+  }
+
+  .accordion {
+    width: 100%;
+  }
+
+  .accordion > * + * {
+    border-top: 0 !important;
+  }
+
+  .accordion h3 {
+    margin: 1.5mm 0 0 0;
+    background: none !important;
+    break-after: avoid;
+  }
+
+  .accordion-trigger {
+    display: flex !important;
+    width: 100%;
+    margin: 0;
+    padding: 0 !important;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    background: none !important;
+    border: 0;
+    outline: none;
+  }
+
+  .calendrier {
+    flex: 0 0 27mm;
+    font-size: 0.95em;
+    font-weight: normal;
+    font-style: italic;
+  }
+
+  .accordion-title {
+    flex: 1;
+    display: block;
+    padding: 0 !important;
+    border: 0 !important;
+    font-weight: bold;
+  }
+
+  .accordion-panel,
+  .accordion-panel[hidden] {
+    display: block !important;
+    height: auto !important;
+    visibility: visible !important;
+    margin: 0;
+    padding: 0 0 0 27mm !important;
+    break-inside: avoid;
+  }
+
+  .accordion-panel > div {
+    display: block !important;
+  }
+
+  p.fonction {
+    margin: 0;
+    padding: 0;
+    font-style: italic;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0 0 0 4mm;
+  }
+
+  li {
+    margin: 0;
+    padding: 0;
+  }
+
+  .formation {
+    display: flex !important;
+    flex-direction: row !important;
+    width: 100% !important;
+    margin: 0 0 1.2mm 0 !important;
+    padding: 0 !important;
+    break-inside: avoid;
+  }
+
+  .formation p:first-child,
+  article section#three p.date {
+    flex: 0 0 27mm;
+    width: 27mm;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-style: italic;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
 /* FIN DE main.css */

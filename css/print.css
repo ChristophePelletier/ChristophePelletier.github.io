@@ -1,3 +1,5 @@
+@charset "UTF-8";
+
 @page {
   size: A4;
   margin: 9mm 11mm;
@@ -5,7 +7,7 @@
 
 @media print {
   :root {
-    --fs: 8.5pt; /* taille de base : réduire à 8pt si ça déborde */
+    --fs: 8.5pt;
     --accent: #ff8d00;
   }
 
@@ -14,7 +16,8 @@
     print-color-adjust: exact;
   }
 
-  html, body {
+  html,
+  body {
     margin: 0;
     padding: 0;
     width: 100%;
@@ -34,25 +37,28 @@
   .material-symbols-outlined,
   .accordion-icon,
   header img.ecran,
-  #bandeau div:first-child,
-  #bandeau div:nth-child(3) {
+  #bandeau div:first-child {
     display: none !important;
   }
 
   /* En-tête */
   #bandeau {
+    position: static;
     display: block;
     margin-bottom: 3mm;
   }
+
   #bandeau div:nth-child(2) {
     width: 100%;
   }
+
   h1 {
     margin: 0;
     font-size: 20pt;
     line-height: 1.15;
     text-align: center;
   }
+
   .specialite {
     display: block;
     font-size: 10.5pt !important;
@@ -64,6 +70,7 @@
   article {
     display: block !important;
   }
+
   article > section,
   article > section#one,
   article > section#two,
@@ -86,11 +93,13 @@
     font-size: 11.5pt;
     border-bottom: 0.6pt solid var(--accent);
   }
+
   h3 {
     margin: 0;
     padding: 0;
     font-size: var(--fs);
   }
+
   section#one h3 {
     margin: 1.2mm 0 0.6mm 0;
     font-size: 9pt;
@@ -98,34 +107,46 @@
   }
 
   /* Compétences : étiquettes sur une ligne */
-  section#one .competence {
+  section#one ul.competence {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 1mm 1.5mm;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+  }
+
+  section#one ul.competence li {
+    position: static;
     display: inline-flex !important;
-    flex-direction: row !important;
+    align-items: center;
     width: auto !important;
-    margin: 0 1.5mm 1mm 0 !important;
-    padding: 0 2mm;
-    gap: 1.5mm;
+    margin: 0 !important;
+    padding: 0.5mm 2mm !important;
     border: 0.5pt solid var(--accent);
     border-radius: 2mm;
   }
-  section#one .competence p,
-  section#one .competence > p:first-child {
-    width: auto !important;
-    padding: 0 !important;
+
+  section#one ul.competence li::before {
+    display: none !important;
+    content: none !important;
   }
 
   /* Expériences : tout déplié, date à gauche, intitulé à droite */
   .accordion {
     width: 100%;
   }
+
   .accordion > * + * {
     border-top: 0 !important;
   }
+
   .accordion h3 {
     margin: 1.5mm 0 0 0;
     background: none !important;
     break-after: avoid;
   }
+
   .accordion-trigger {
     display: flex !important;
     width: 100%;
@@ -138,12 +159,14 @@
     border: 0;
     outline: none;
   }
+
   .calendrier {
     flex: 0 0 27mm;
     font-size: 0.95em;
     font-weight: normal;
     font-style: italic;
   }
+
   .accordion-title {
     flex: 1;
     display: block;
@@ -151,6 +174,7 @@
     border: 0 !important;
     font-weight: bold;
   }
+
   .accordion-panel,
   .accordion-panel[hidden] {
     display: block !important;
@@ -160,18 +184,22 @@
     padding: 0 0 0 27mm !important;
     break-inside: avoid;
   }
+
   .accordion-panel > div {
     display: block !important;
   }
+
   p.fonction {
     margin: 0;
     padding: 0;
     font-style: italic;
   }
+
   ul {
     margin: 0;
     padding: 0 0 0 4mm;
   }
+
   li {
     margin: 0;
     padding: 0;
@@ -186,6 +214,7 @@
     padding: 0 !important;
     break-inside: avoid;
   }
+
   .formation p:first-child,
   article section#three p.date {
     flex: 0 0 27mm;
